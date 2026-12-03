@@ -1,4 +1,5 @@
 // make.fun tiny-spreadsheet-01-run-20261201 entry by RizqiSeijuuro (main.ts; Node 22, no deps)
+// Compact: see SPEC.md for semantics. See kit's sheet.mjs for reference, but this code is original. Repo <=8192 bytes.
 const fs=require('fs'),path=require('path');
 
 // UTIL: parse cell ref
