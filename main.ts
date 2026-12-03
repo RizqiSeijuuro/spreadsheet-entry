@@ -175,9 +175,9 @@ function lookup(v,list,type){let found=-1;for(let k=0;k<list.length;k++){let x=l
 // Days since 1970-01-01. Copied for Excel date epoch
 function daysFromCivil(y,m,d){y-=m<=2?1:0;let era=Math.floor(y/400),yoe=y-era*400;let doy=Math.floor((153*(m+(m>2?-3:9))+2)/5)+d-1;let doe=yoe*365+Math.floor(yoe/4)-Math.floor(yoe/100)+doy;return era*146097+doe-719468;}
 function civilFromDays(z){z+=719468;let era=Math.floor(z/146097),doe=z-era*146097,yoe=Math.floor((doe-Math.floor(doe/1460)+Math.floor(doe/36524)-Math.floor(doe/146096))/365);let doy=doe-(365*yoe+Math.floor(yoe/4)-Math.floor(yoe/100)),mp=Math.floor((5*doy+2)/153),dd=doy-Math.floor((153*mp+2)/5)+1,mm=mp+(mp<10?3:-9);return[yoe+era*400+(mm<=2?1:0),mm,dd];}
+// ---cut--- spreadsheet entry main
+// ... (everything above unchanged) ...
 function formatValue(v){if(isError(v))return v.e;if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='string')return JSON.stringify(v);if(v===null)return'0';return String(v===0?0:v);}
-return { parseWorkbook,makeSheet,formatValue }
-}
 // MAIN
 for(const id of ids){
  let ipath=path.join(indir,id,'workbook.txt');
@@ -185,8 +185,6 @@ for(const id of ids){
  let cells=parseWorkbook(workbook);
  let sheet=makeSheet(cells);
  let lines=[];
- for(const x of cells)if(x.content.startsWith('='))lines.push(x.ref+'\t'+formatValue(sheet[x.ref]?sheet[x.ref]:sheet.valueOf?sheet.valueOf(x.ref):sheet[x.ref]));
- // fallback: valueOf API
- if(!lines.length&&sheet.valueOf)for(const x of cells)if(x.content.startsWith('='))lines.push(x.ref+'\t'+formatValue(sheet.valueOf(x.ref)));
+ for(const x of cells)if(x.content.startsWith('='))lines.push(x.ref+'\t'+formatValue(sheet.valueOf(x.ref)));
  let odir=path.join(outdir,id);if(!fs.existsSync(odir))fs.mkdirSync(odir,{recursive:true});fs.writeFileSync(path.join(odir,'values.txt'),lines.join('\n')+'\n');
 }
