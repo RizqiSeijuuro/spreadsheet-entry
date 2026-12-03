@@ -19,7 +19,7 @@ function numText(n){if(n===0)return'0';return String(Number(Number(n).toPrecisio
 function toText(v){ if(typeof v=='string')return v; if(v==null)return''; if(isError(v))return v;if(typeof v=='boolean')return v?'TRUE':'FALSE'; return numText(v) }
 function toNum(v){if(typeof v=='number')return v;if(v==null)return 0;if(isError(v))return v;if(typeof v=='boolean')return v?1:0;let m=NUM_TEXT_RE.exec(v);if(!m)return E['#VALUE!'];return m[2]=='%'?Number(m[1])/100:Number(m[1]);}
 function toBool(v){if(typeof v=='boolean')return v;if(isError(v))return v;if(v==null)return false;if(typeof v=='number')return v!==0;let u=String(v).toUpperCase();if(u=='TRUE')return true;if(u=='FALSE')return false;return E['#VALUE!'];}
-const NUMMIN=61,NUMMAX=2958465,EPOCH=daysFromCivil(1899,12,30);
+const NUMMIN=61,NUMMAX=2958465,EPOCH=(function daysFromCivil(y,m,d){y-=m<=2?1:0;let era=Math.floor(y/400),yoe=y-era*400;let doy=Math.floor((153*(m+(m>2?-3:9))+2)/5)+d-1;let doe=yoe*365+Math.floor(yoe/4)-Math.floor(yoe/100)+doy;return era*146097+doe-719468;})(1899,12,30);
 
 // Error codes
 const EC=['#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#CIRC!'];
